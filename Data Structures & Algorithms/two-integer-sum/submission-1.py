@@ -1,11 +1,10 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hash={}
+        seen={}
 
-        for i in range(len(nums)):
-            required=target -nums[i]
+        for i,x in enumerate(nums):
+            if target-x in seen:
+                return ([seen[target-x],i])
+            seen[x]=i
 
-            if required in hash:
-                return [hash[required],i]
-            
-            hash[nums[i]]=i
+        return False

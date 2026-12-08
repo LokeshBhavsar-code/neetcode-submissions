@@ -1,15 +1,12 @@
-
 class Solution:
+    from collections import defaultdict
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        ans=defaultdict(list)
-
+        res=defaultdict(list)
         for s in strs:
-            key=[0]*26
-
+            count=[0]*26
+        
             for c in s:
-                key[ord(c)-ord('a')]+=1
-
-            ans[tuple(key)].append(s)
-
-        return list(ans.values())
+                count[ord(c)-ord('a')]+=1
             
+            res[tuple(count)].append(s)
+        return list(res.values())

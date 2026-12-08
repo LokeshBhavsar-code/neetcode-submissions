@@ -1,13 +1,19 @@
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        
+        count={}
+        freq=[[]for i in range(len(nums)+1)]
 
-        trace={}
+        for n in nums:
+            count[n]=count.get(n,0)+1
 
-        for i in nums:
-            trace[i]=trace.get(i,0)+1
+        for n,c in count.items():
+            freq[c].append(n)
 
-        top=sorted (trace,key=trace.get,reverse=True)[:k]
+        res=[]
 
-        return top
-        
+        for i in range(len(freq)-1,0,-1):
+            for n in freq[i]:
+                res.append(n)
+
+                if len(res)==k:
+                    return res
